@@ -20,3 +20,16 @@ Create/choose a separate GitOps repository or approved GitOps branch. Replace pl
 
 ## Phase 6 - operational validation
 Check logs, readiness/liveness, resource requests/limits, autoscaling, network policies, Cloud SQL connectivity, Secret Manager integration, vulnerability reports, and audit logs. Document rollback and cost controls before promoting beyond DEV.
+
+## Publish the starter bundle
+After extracting the ZIP, run from the extracted `GCP-AI-Powered-3Tier-DevSecOps` directory:
+
+```bash
+git init -b main
+git add .
+git commit -m "Initial commit - GCP AI Powered 3 Tier DevSecOps"
+git remote add origin https://github.com/prashantmukadam16/GCP-AI-Powered-3Tier-DevSecOps.git
+git push -u origin main
+```
+
+Create the empty GitHub repository first. This starter does not contain your existing application source or Terraform modules.

@@ -78,7 +78,7 @@ flowchart TB
 - Configure Jenkins credentials for GitHub read access and SonarQube token. Do not put secrets in this repository.
 
 ## Vertex AI setup
-The AI helper uses `google-genai`. Set the following in the Jenkins job/agent environment:
+The AI helper uses the current `google-genai` SDK interface. Set the following in the Jenkins job/agent environment:
 
 ```bash
 export GOOGLE_GENAI_USE_ENTERPRISE=true
@@ -87,7 +87,7 @@ export GOOGLE_CLOUD_LOCATION=us-central1
 export AI_MODEL_ID='SET_A_MODEL_AVAILABLE_IN_YOUR_REGION'
 ```
 
-Grant the Jenkins runtime identity only the required Vertex AI invocation permission (commonly `roles/aiplatform.user`, after IAM review). Confirm model availability and quota in the chosen region. Install the SDK in an isolated Python environment:
+Grant the Jenkins runtime identity only the required Vertex AI invocation permission (commonly `roles/aiplatform.user`, after IAM review). The SDK client is initialized with `genai.Client(http_options=HttpOptions(api_version='v1'))`; the environment selects the Vertex AI backend. Confirm model availability and quota in the chosen region. Install the SDK in an isolated Python environment:
 
 ```bash
 python3 -m venv .venv
@@ -147,3 +147,6 @@ The app pipeline intentionally stops before modifying the GitOps repository. Aft
 - It does not assume your application is Python, Node.js, Java, or any particular framework.
 - It does not assume your Dockerfile path, container ports, Terraform backend, cluster name, Artifact Registry name, or Cloud SQL instance name.
 - It does not provision or modify existing resources merely by being pushed to GitHub.
+
+## Publication status
+This archive is a starter repository bundle only. It has not been pushed to GitHub and does not create a GitHub repository. Create the empty repository under your account, then push these files using the commands in the deployment guide.

@@ -82,10 +82,10 @@ pipeline {
           python3 -m venv .venv-ai
           . .venv-ai/bin/activate
           pip install --quiet -r ai-engine/requirements.txt
-          python ai-engine/analyze.py --input infra-src/plan-summary.txt --output ai-infra-review.md
+          python ai-engine/analyze.py --input plan-summary.txt --output ai-infra-review.md
           cat ai-infra-review.md
         '''
-        archiveArtifacts artifacts: 'ai-infra-review.md,infra-src/plan-summary.txt', fingerprint: true
+        archiveArtifacts artifacts: 'ai-infra-review.md,plan-summary.txt', fingerprint: true
       }
     }
     stage('Human approval and apply') {
