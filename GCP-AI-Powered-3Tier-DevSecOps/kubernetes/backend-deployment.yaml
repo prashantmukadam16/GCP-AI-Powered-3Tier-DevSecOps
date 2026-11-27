@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: dev
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: backend }
+  template:
+    metadata:
+      labels: { app: backend }
+    spec:
+      containers:
+      - name: backend
+        image: us-central1-docker.pkg.dev/PROJECT_ID/AR_REPOSITORY/BACKEND_IMAGE:IMAGE_TAG
+        ports:
+        - name: http
+          containerPort: 8081 # Change to the real container port.
+        env:
+        - name: DB_HOST
+          valueFrom:
+            secretKeyRef:
+              name: backend-db
+              key: host
+        - name: DB_NAME
+          valueFrom:
+            secretKeyRef:
+              name: backend-db
+              key: database
+        readinessProbe:
+          httpGet: { path: /health, port: http }
+          initialDelaySeconds: 10
+        livenessProbe:
+          httpGet: { path: /health, port: http }
+          initialDelaySeconds: 20
+        resources:
+          requests: { cpu: 100m, memory: 128Mi }
+          limits: { cpu: 500m, memory: 512Mi }
